@@ -85,6 +85,7 @@ class RiceProductController extends Controller
     public function shop()
     {
         $rices = RiceProduct::all();
-        return view('customer.shop', compact('rices'));
+        $store = [];
+        return view('customer.shop', compact('rices', 'store'));
     }
 }

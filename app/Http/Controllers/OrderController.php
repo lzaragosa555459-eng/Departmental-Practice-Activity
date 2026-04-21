@@ -53,7 +53,7 @@ class OrderController extends Controller
      */
     public function update(Request $request, Order $order)
     {
-        //
+        
     }
 
     /**
@@ -63,10 +63,22 @@ class OrderController extends Controller
     {
         //
     }
-    public function selectRice($id)
+    public function selectRice(Request $request, $id)
     {
         $rice = RiceProduct::findOrFail($id);
+        $rices = RiceProduct::all();
 
-        return view('order.order', compact('rice'));
+        // initialize session array if not exists
+        $store = session()->get('store', []);
+
+        // add selected rice
+        $store[] = $rice;
+
+        // save back to session
+        session()->put('store', $store);
+
+        $quantity = $request->quantity;
+
+        return view('customer.shop', compact('rice', 'rices', 'store','quantity'));
     }
 }

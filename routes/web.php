@@ -21,4 +21,4 @@ Route::delete('/rice/delete/{id}', [RiceProductController::class, 'destroy'])->n
 //Route::get('/order', [OrderItemController::class, 'index'])->name('order');
 
 Route::get('/shop', [RiceProductController::class, 'shop'])->name('shop');
-Route::get('/order/select/{id}', [OrderController::class, 'selectRice'])->name('order.select');
+Route::post('/order/select/{id}', [OrderController::class, 'selectRice'])->name('order.store');

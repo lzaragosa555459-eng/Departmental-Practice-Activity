@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\RiceProduct;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -12,7 +13,7 @@ class OrderController extends Controller
      */
     public function index()
     {
-        //
+        return view('order');
     }
 
     /**
@@ -61,5 +62,11 @@ class OrderController extends Controller
     public function destroy(Order $order)
     {
         //
+    }
+    public function selectRice($id)
+    {
+        $rice = RiceProduct::findOrFail($id);
+
+        return view('order.order', compact('rice'));
     }
 }

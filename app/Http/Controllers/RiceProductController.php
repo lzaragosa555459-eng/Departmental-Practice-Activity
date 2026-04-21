@@ -82,4 +82,9 @@ class RiceProductController extends Controller
 
         return redirect()->route('rice.index');
     }
+    public function shop()
+    {
+        $rices = RiceProduct::all();
+        return view('customer.shop', compact('rices'));
+    }
 }
